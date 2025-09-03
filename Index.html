@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letras P e S em Vapor - PNG com Transparência</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(135deg, #8a2be2, #ff4500, #008080);
+            background-size: 300% 300%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            margin: 20px;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .canvas-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        canvas {
+            background-color: transparent;
+            border-radius: 10px;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            backdrop-filter: blur(5px);
+        }
+        
+        button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .info {
+            color: white;
+            text-align: center;
+            margin-top: 30px;
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 700px;
+        }
+        
+        .download-info {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .preview-item {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .preview-dark {
+            background: #1a1a1a;
+        }
+        
+        .preview-light {
+            background: linear-gradient(45deg, #64b3f4, #ff9a9e);
+        }
+        
+        .preview-gradient {
+            background: linear-gradient(45deg, #ff0066, #ffcc00, #00ffcc);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Letras P e S em Formato de Vapor/Fumaça</h1>
+        
+        <div class="canvas-container">
+            <canvas id="vaporCanvas" width="700" height="350"></canvas>
+        </div>
+        
+        <div class="controls">
+            <button id="downloadBtn">Simular Download da Imagem PNG</button>
+            <button id="changeEffectBtn">Mudar Efeito de Vapor</button>
+            <button id="toggleBackgroundBtn">Alternar Fundo de Visualização</button>
+        </div>
+        
+        <div class="info">
+            <p>Esta imagem possui fundo transparente real, permitindo sobrepor as letras em qualquer fundo.</p>
+            
+            <div class="download-info">
+                <p>Para salvar como PNG com transparência: Clique com o botão direito no canvas acima e selecione "Salvar imagem como..."</p>
+            </div>
+        </div>
+        
+        <div class="preview">
+            <div class="preview-item preview-dark">Visualização em Fundo Escuro</div>
+            <div class="preview-item preview-light">Visualização em Fundo Claro</div>
+            <div class="preview-item preview-gradient">Visualização em Gradiente</div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('vaporCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Configurações iniciais
+        let vaporIntensity = 1;
+        let showBackground = false;
+        
+        // Função para desenhar as letras com efeito de vapor
+        function drawVaporLetters() {
+            // Limpar o canvas com transparência
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Se necessário, desenhar fundo cinza para visualização
+            if (showBackground) {
+                ctx.fillStyle = 'rgba(100, 100, 100, 0.2)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            
+            // Configurar o estilo do vapor
+            const gradientP = ctx.createRadialGradient(150, 150, 10, 150, 150, 150);
+            gradientP.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+            gradientP.addColorStop(0.5, 'rgba(200, 230, 255, 0.6)');
+            gradientP.addColorStop(1, 'rgba(150, 200, 255, 0)');
+            
+            const gradientS = ctx.createRadialGradient(450, 150, 10, 450, 150, 150);
+            gradientS.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+            gradientS.addColorStop(0.5, 'rgba(200, 255, 230, 0.6)');
+            gradientS.addColorStop(1, 'rgba(150, 255, 200, 0)');
+            
+            // Desenhar a letra P em vapor
+            drawVaporP(150, 150, gradientP);
+            
+            // Desenhar a letra S em vapor
+            drawVaporS(450, 150, gradientS);
+            
+            // Adicionar partículas de vapor
+            drawVaporParticles();
+        }
+        
+        // Função para desenhar a letra P em formato de vapor
+        function drawVaporP(x, y, gradient) {
+            ctx.save();
+            
+            // Configurar o estilo
+            ctx.fillStyle = gradient;
+            ctx.shadowBlur = 20 * vaporIntensity;
+            ctx.shadowColor = 'rgba(180, 220, 255, 0.7)';
+            
+            // Desenhar a haste vertical do P
+            ctx.beginPath();
+            ctx.moveTo(x - 40, y - 80);
+            ctx.bezierCurveTo(x - 30, y - 90, x - 10, y - 90, x, y - 80);
+            ctx.bezierCurveTo(x + 10, y - 70, x + 10, y + 70, x, y + 80);
+            ctx.bezierCurveTo(x - 10, y + 90, x - 30, y + 90, x - 40, y + 80);
+            ctx.fill();
+            
+            // Desenhar a curva do P
+            ctx.beginPath();
+            ctx.moveTo(x, y - 80);
+            ctx.bezierCurveTo(x + 50, y - 70, x + 60, y - 10, x + 40, y + 10);
+            ctx.bezierCurveTo(x + 20, y + 30, x, y + 20, x, y + 20);
+            ctx.fill();
+            
+            ctx.restore();
+        }
+        
+        // Função para desenhar a letra S em formato de vapor
+        function drawVaporS(x, y, gradient) {
+            ctx.save();
+            
+            // Configurar o estilo
+            ctx.fillStyle = gradient;
+            ctx.shadowBlur = 20 * vaporIntensity;
+            ctx.shadowColor = 'rgba(180, 255, 220, 0.7)';
+            
+            // Desenhar a parte superior do S
+            ctx.beginPath();
+            ctx.moveTo(x - 30, y - 60);
+            ctx.bezierCurveTo(x + 20, y - 80, x + 50, y - 50, x + 30, y - 20);
+            ctx.bezierCurveTo(x + 10, y + 10, x - 30, y + 20, x - 40, y + 10);
+            ctx.fill();
+            
+            // Desenhar a parte inferior do S
+            ctx.beginPath();
+            ctx.moveTo(x - 40, y + 10);
+            ctx.bezierCurveTo(x - 50, y, x - 40, y + 30, x - 20, y + 40);
+            ctx.bezierCurveTo(x + 30, y + 60, x + 50, y + 30, x + 30, y);
+            ctx.bezierCurveTo(x + 10, y - 30, x - 20, y - 20, x - 30, y - 20);
+            ctx.fill();
+            
+            ctx.restore();
+        }
+        
+        // Função para desenhar partículas de vapor adicionais
+        function drawVaporParticles() {
+            ctx.save();
+            
+            for (let i = 0; i < 50 * vaporIntensity; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const radius = Math.random() * 10 + 2;
+                const alpha = Math.random() * 0.3 + 0.1;
+                
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = 'rgba(180, 220, 255, 0.5)';
+                ctx.fill();
+            }
+            
+            ctx.restore();
+        }
+        
+        // Inicializar o desenho
+        drawVaporLetters();
+        
+        // Adicionar event listeners para os botões
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            alert('Simulando download da imagem PNG com transparência. No navegador, clique com o botão direito no canvas e selecione "Salvar imagem como..." para realmente baixar.');
+        });
+        
+        document.getElementById('changeEffectBtn').addEventListener('click', function() {
+            vaporIntensity = vaporIntensity === 1 ? 1.5 : 1;
+            drawVaporLetters();
+        });
+        
+        document.getElementById('toggleBackgroundBtn').addEventListener('click', function() {
+            showBackground = !showBackground;
+            drawVaporLetters();
+        });
+        
+        // Adicionar efeito de animação sutil
+        setInterval(() => {
+            drawVaporLetters();
+        }, 100);
+    </script>
+</body>
+</html>
